@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KnowBot - Document Q&A</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <div class="logo">K</div>
+
+            <div>
+                <h1>KnowBot</h1>
+                <p>AI-Powered Document Question Answering</p>
+            </div>
+        </header>
+
+        <main>
+
+            <section class="welcome">
+                <h2>Ask Your College Documents</h2>
+
+                <p>
+                    Get accurate answers from your uploaded college
+                    documents using AI.
+                </p>
+            </section>
+
+            <section class="chat-section">
+
+                <h3>Ask a Question</h3>
+
+                <textarea
+                    id="question"
+                    placeholder="Example: What is the minimum attendance required?"
+                    rows="3">
+                </textarea>
+
+                <button id="askButton" onclick="askQuestion()">
+                    Ask KnowBot
+                </button>
+
+                <div id="loading" class="loading hidden">
+                    Searching documents and generating answer...
+                </div>
+
+                <div id="result" class="result hidden">
+
+                    <h3>Answer</h3>
+
+                    <p id="answer"></p>
+
+                    <div class="category">
+                        <strong>Question Category:</strong>
+                        <span id="category"></span>
+                    </div>
+
+                    <div class="sources">
+                        <strong>Source Documents:</strong>
+                        <ul id="sourceList"></ul>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="upload-section">
+
+                <h3>Upload Documents</h3>
+
+                <p>Supported formats: PDF, TXT and Markdown</p>
+
+                <input
+                    type="file"
+                    id="documentFile"
+                    accept=".pdf,.txt,.md">
+
+                <button onclick="uploadDocument()">
+                    Upload Document
+                </button>
+
+                <p id="uploadMessage"></p>
+
+            </section>
+
+            <section class="documents-section">
+
+                <h3>Available Documents</h3>
+
+                <button onclick="loadDocuments()">
+                    Refresh Documents
+                </button>
+
+                <ul id="documentList"></ul>
+
+            </section>
+
+        </main>
+
+        <footer>
+            <p>KnowBot | RAG-Based Knowledge Assistant</p>
+        </footer>
+
+    </div>
+
+    <script src="/static/script.js"></script>
+
+</body>
+
+</html>
