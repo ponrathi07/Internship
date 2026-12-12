@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentAI - Smart Student Assistant</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="brand">
+            <div class="logo">S</div>
+            <div>
+                <h1>StudentAI</h1>
+                <p>Smart Student Assistant</p>
+            </div>
+        </div>
+        <span class="status">● AI Online</span>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <h2>Welcome to StudentAI</h2>
+            <p>Your personal assistant for academic questions and performance predictions.</p>
+        </section>
+
+        <nav class="tabs">
+            <button class="tab active" onclick="showSection('chatSection', this)">
+                AI Chat
+            </button>
+            <button class="tab" onclick="showSection('predictionSection', this)">
+                ML Prediction
+            </button>
+            <button class="tab" onclick="showSection('historySection', this)">
+                Chat History
+            </button>
+        </nav>
+
+        <!-- CHAT SECTION -->
+        <section id="chatSection" class="panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>AI Document Assistant</h2>
+                    <p>Ask questions using your college documents.</p>
+                </div>
+                <button class="secondary-btn" onclick="clearChat()">
+                    New Chat
+                </button>
+            </div>
+
+            <div id="chatMessages" class="chat-messages">
+                <div class="message assistant">
+                    Hello! I am StudentAI. Ask me anything about your academic documents.
+                </div>
+            </div>
+
+            <div id="chatLoading" class="loading hidden">
+                StudentAI is thinking...
+            </div>
+
+            <div id="chatError" class="error hidden"></div>
+
+            <div class="chat-input">
+                <textarea
+                    id="question"
+                    placeholder="Type your academic question..."
+                    rows="2"
+                ></textarea>
+                <button id="sendButton" onclick="sendMessage()">
+                    Send
+                </button>
+            </div>
+
+            <p class="hint">Answers are generated from your available documents.</p>
+
+        </section>
+
+        <!-- PREDICTION SECTION -->
+        <section id="predictionSection" class="panel hidden">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>Academic Performance Prediction</h2>
+                    <p>Predict a student's mathematics score using ML.</p>
+                </div>
+            </div>
+
+            <div class="prediction-form">
+
+                <label for="readingScore">Reading Score (0–100)</label>
+                <input
+                    type="number"
+                    id="readingScore"
+                    min="0"
+                    max="100"
+                    placeholder="Enter reading score"
+                >
+
+                <label for="writingScore">Writing Score (0–100)</label>
+                <input
+                    type="number"
+                    id="writingScore"
+                    min="0"
+                    max="100"
+                    placeholder="Enter writing score"
+                >
+
+                <button onclick="predictScore()">Predict Mathematics Score</button>
+
+            </div>
+
+            <div id="predictionLoading" class="loading hidden">
+                Calculating prediction...
+            </div>
+
+            <div id="predictionResult" class="prediction-result hidden"></div>
+            <div id="predictionError" class="error hidden"></div>
+
+        </section>
+
+        <!-- HISTORY SECTION -->
+        <section id="historySection" class="panel hidden">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>Conversation History</h2>
+                    <p>View your previously saved conversations.</p>
+                </div>
+                <button class="secondary-btn" onclick="loadHistory()">
+                    Refresh
+                </button>
+            </div>
+
+            <div class="history-session">
+                <label for="historySession">Session ID</label>
+                <input
+                    type="text"
+                    id="historySession"
+                    placeholder="Enter session ID"
+                >
+                <button onclick="loadHistory()">View History</button>
+                <button class="danger-btn" onclick="deleteHistory()">Delete History</button>
+            </div>
+
+            <div id="historyMessages"></div>
+            <div id="historyError" class="error hidden"></div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>StudentAI | AI + Machine Learning Student Assistant</p>
+    </footer>
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>

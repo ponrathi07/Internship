@@ -1,0 +1,13 @@
+
+fastapi
+uvicorn
+google-genai
+python-dotenv
+numpy
+pypdf
+python-multipart
+scikit-learn
+pandas
+joblib
+pytest
+httpx
